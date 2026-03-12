@@ -4,8 +4,8 @@
 
 - [x] Resource Group
 - [x] Virtual Network
-- [ ] Subnets
-- [ ] Network Security Groups (NSGs)
+- [x] Subnets
+- [x] Network Security Groups (NSGs)
 - [ ] VM: Nginx Reverse Proxy
 - [ ] VM: Bastion Host
 - [ ] VM: .NET App Server

@@ -14,4 +14,5 @@ az group create \
 echo "Provisioning infrastructure..."
 az deployment group create \
   --resource-group $RESOURCE_GROUP \
-  --template-file main.bicep
+  --parameters main.bicepparam \
+  --parameters adminPublicKey=@~/.ssh/id_rsa.pub

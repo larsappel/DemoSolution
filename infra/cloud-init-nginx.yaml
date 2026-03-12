@@ -1,0 +1,45 @@
+#cloud-config
+
+# Install Nginx
+packages:
+  - nginx
+
+# Write Nginx configuration files
+write_files:
+  # Reverse proxy on port 80 — proxy_pass to localhost:8080 (temporary test target)
+  - path: /etc/nginx/sites-available/reverse-proxy
+    content: |
+      server {
+          listen 80;
+          server_name _;
+
+          location / {
+              proxy_pass http://localhost:8080;
+              proxy_set_header Host $host;
+              proxy_set_header X-Real-IP $remote_addr;
+              proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+          }
+      }
+
+  # Temporary test server on port 8080 — serves "Hello World"
+  - path: /etc/nginx/sites-available/test-server
+    content: |
+      server {
+          listen 8080;
+          server_name _;
+
+          location / {
+              return 200 'Hello World\n';
+              add_header Content-Type text/plain;
+          }
+      }
+
+# Run commands after package installation
+runcmd:
+  # Remove the default site and enable our configs
+  - rm -f /etc/nginx/sites-enabled/default
+  - ln -sf /etc/nginx/sites-available/reverse-proxy /etc/nginx/sites-enabled/reverse-proxy
+  - ln -sf /etc/nginx/sites-available/test-server /etc/nginx/sites-enabled/test-server
+  # Enable and restart Nginx
+  - systemctl enable nginx
+  - systemctl restart nginx
