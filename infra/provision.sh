@@ -10,8 +10,8 @@ az group create \
   --name $RESOURCE_GROUP \
   --location $LOCATION
 
-# Step 2: Deploy the Bicep template
-echo "Deploying Bicep template..."
+# Step 2: Provision infrastructure with Bicep
+echo "Provisioning infrastructure..."
 az deployment group create \
   --resource-group $RESOURCE_GROUP \
   --template-file main.bicep
